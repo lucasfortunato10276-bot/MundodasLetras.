@@ -1,0 +1,243 @@
+/* 1. CONFIGURAÇÕES GERAIS E CORES */
+:root {
+    --primary-green: #059669; /* Verde Esmeralda */
+    --dark-green: #064e3b;
+    --light-green: #ecfdf5;
+    --pdf-red: linear-gradient(135deg, #e11d48 0%, #9f1239 100%);
+    --white: #ffffff;
+    --bg-gray: #f1f5f9;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-gray);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 2. HEADER */
+header {
+    background: var(--white);
+    padding: 15px 30px;
+    border-bottom: 3px solid var(--primary-green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+header h1 { 
+    margin: 0; 
+    font-size: 22px; 
+    color: var(--dark-green);
+    font-weight: 800;
+}
+
+header h1 span { color: var(--primary-green); }
+
+/* 3. LAYOUT PRINCIPAL (LADO A LADO) */
+main {
+    display: flex;
+    flex: 1;
+    width: 100%;
+}
+
+/* Painel de Controle (Sidebar) */
+section:first-child {
+    width: 350px;
+    background: var(--white);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-right: 1px solid #e2e8f0;
+}
+
+/* Área de Preview (Lado Direito) */
+#preview-panel {
+    flex: 1;
+    background: #cbd5e1; /* Cor estilo "mesa" para destacar a folha */
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    overflow-y: auto;
+    max-height: calc(100vh - 70px);
+}
+
+/* 4. FORMULÁRIOS E INPUTS */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-green);
+    letter-spacing: 0.05em;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+select:focus, input:focus {
+    border-color: var(--primary-green);
+    background: var(--white);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+}
+
+/* 5. BOTÕES */
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+#btn-gerar {
+    background-color: var(--primary-green);
+    color: var(--white);
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.2);
+}
+
+#btn-gerar:hover {
+    background-color: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+#btn-baixar {
+    background: var(--pdf-red);
+    color: var(--white);
+    display: none; /* Só aparece após gerar */
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(225, 29, 72, 0.2);
+}
+
+#btn-baixar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(225, 29, 72, 0.3);
+}
+
+/* 6. A FOLHA A4 */
+#folha-render {
+    width: 794px; /* Proporção exata do A4 */
+    min-height: 1123px;
+    background: var(--white);
+    padding: 60px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.15);
+    display: none;
+    margin: 0 auto;
+}
+
+/* 7. RODAPÉ */
+footer {
+    background: var(--dark-green);
+    color: var(--white);
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+}
+
+/* 8. RESPONSIVIDADE (MOBILE) */
+@media (max-width: 900px) {
+    main {
+        flex-direction: column;
+    }
+
+    section:first-child {
+        width: 100%;
+        border-right: none;
+        border-bottom: 2px solid var(--light-green);
+        padding: 20px;
+    }
+
+    #preview-panel {
+        padding: 20px 10px;
+        background: #e2e8f0;
+        max-height: none;
+    }
+
+    #folha-render {
+        width: 100% !important; /* Ajusta a folha à largura da tela */
+        padding: 30px 15px;
+        min-height: auto;
+    }
+}
+
+/* Estilo da Tela de Carregamento */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Fica acima de tudo */
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.splash-content {
+    text-align: center;
+}
+
+.splash-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #064e3b; /* Verde Escuro */
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.splash-title span {
+    color: #059669; /* Verde Esmeralda */
+}
+
+/* Um loader simples em verde para dar movimento */
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #059669;
+    border-radius: 50%;
+    margin: 0 auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Classe para esconder o splash */
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+}

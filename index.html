@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo das Letras Pro - Gerador de Atividades</title>
+    
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2232/2232688.png">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div id="splash-screen">
+    <div class="splash-content">
+        <h1 class="splash-title">Mundo das <span>Letras</span></h1>
+        <div class="loader"></div>
+    </div>
+</div>
+    <header>
+        <h1>Mundos das Letras Pro</h1>
+    </header>
+
+    <main>
+        <section>
+            <div>
+                <label>Disciplina</label>
+                <select id="materia">
+                    <option value="">Selecione...</option>
+                    <option value="portugues">Português</option>
+                    <option value="matematica">Matemática</option>
+                    <option value="ciencias">Ciências</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Ano Escolar</label>
+                <select id="turma">
+                    <option value="1">1º Ano</option>
+                    <option value="2">2º Ano</option>
+                    <option value="3">3º Ano</option>
+                    <option value="4">4º Ano</option>
+                    <option value="5">5º Ano</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Quantidade de Questões</label>
+                <input type="number" id="quantidade" min="1" max="10" value="5">
+            </div>
+
+            <div>
+                <button id="btn-gerar">GERAR AGORA</button>
+                <button id="btn-baixar">BAIXAR EM PDF</button>
+            </div>
+        </section>
+
+        <section id="preview-panel">
+            <div id="folha-render">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Mundo Das Letras Pro - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
